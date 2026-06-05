@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TS-450S ENV MONITOR</title>
+<style>
+@font-face{font-family:'DSEG14 Classic';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAABasAA4AAAAAbwAAABZRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGhwGYACDAggEEQgK4TjNQwuBQgABNgIkA4F8BCAF8BMHgWIbU2MV7NhTeBwIdc02EyFsHBB68GXB/5cJtrG2x2wN143kmHLLFRmCcKHgmUxRc2DJ2JfmQqR1CE0oFz3urVwk38o8k83OuZ3lEetzwJ3dlYUnBFVblVUNjLuxJmK/i6MApvofYLy4Pr+2r7tt7ywRMt6iaCMREpu69zvr9s66TAWXcFNsJXGfAQMl/ETT/LeaVrz1eWn3kqlqcIjl16YJyR6H/1YDwvSZbnFSYx+G6Q3zQ0XgKwD//21ZplPqPUejaKbPZhutoYxBiJRlztSv3n1/NW+fakRDdcq9wL3EMvxfv6oapQGSATAkosipM0fOvKEJktS5IlOQeVVnmQyJUwT9u7ZZWwNveOF3sdaTrOgyXCamtNQEbt17nyRoZWdOzOoD3S+9PwRjjBBiTgxeIYQJ/SUCBMC9bzkHAW76n1sO8Hj221oEAGCMNSpAAgIQgErxFDNRoy8ny6PA1OLziJdECAkStQKZl381QHn7nLacxJ1dykegsYXZLEJZ2HE3pa7OdheGqgh/uipaAtaYo6DCk0Qa0TKYoQxnPbt0uuCON8loaU7uX8fO32/32isvvfDcMwdsT1DpCw0cWtWLQ8J8AVBUajR6H6d8ofI3hX+O4eLq5u7h6eXt4+vnHxAYFBwSGhYeERkVHRMbF5+QmEQyKalp6QLUSsVdP+irlbHOh5hyqeM0L8bRSBPus2lO2gK0PKN5fg/5B4TOLnRafvKTiLOYa8Fq3D3ZmQjdq48mIWQgUyBtgWb7oxcA6ICBplwUak07SKQoJlhqeVLJJWkykERbQPdAyxjHI/fxE5rpFDpd1SjODMvCHAAkAIZMVIiFZk9tz9pzPrxsSZ7Dtlr7ZZu6YJtskkhxxWYdEFN2gCaUuAgvJUzhOmlclBbtzKPRMlYmvwgBFSCamed6JkI6DU1aHo/BskWItXnFtMRVg/ifgZktKvEpkCRTps5V0uUj/MajT+1i1P0TkRLVtdXWhvUQAeSGVinJ2ZX95734qm8YinytoXUaYXQSttMnyGQXFG/9tTMq2yTsR7n7G+9VrDJabm/2XQ8Jqi1qgpGWxpZqWEt12CeqwXBshFphVNPKndDa1Gi9IO88BWuQVk9ElsOJSn3tYEqFLtNbr150fL7t7BePPtOAnXhAD0YunLt28vr5i0ctWbBhyrp5qw6g+tt+w5AAaVvskGi7e59Au1fCpgLoo5e3YNeblDfYtEFjLA80Xbef5pOtZ09skxIyIhsS+fFvD+PndWTI34Yuunk9dw9y/qLzVu0W1LpTbOZNf/Qx6MS8HXg9Sd63ox0cM7UTgH/3XD2lTdB1/rrrizlrCzw3CgxN5rQhrputPeXWF5IheH3b22dsK/V/3sb2Bmt5cGheLD/ZvI+c2oMca98PQ1tpenJr6hl7RAUw04qy2tmqaTowUEt//E8dYomttRG8yww5qRX+9rcBa75ccA2sr6Pt6xNhuGqZrbZfg1VNXlfvhvDVy5FoxwX/ibo+0Jp2eZBVoK9t/uJfv4yblSkPYw9ZM9dtZm1LNcxax1ElfxgTfzv73bxdIn9xj8UGiz/ghfnCbqeV92+NrgwhZSFlH2r2jXZa/v2ZptN1IPKrUsd+/yYs5SgbvW3b9GxMPMYGa+/H311+zNb/xcSAbduWKRYiTPl++/sz64naidbP12U5LTN3OGwievjFujF+XW+vAY7TOux2mD53dXBCXYjZK+euar+LfXC8Q+Mu0xzb7xpn1XGo7sUop/nWaHriOPnhwnVTOTy+ylRsosHSvdysdV8c1Z4DeKpn39NrzxovsuX99yb40tHDY1s/HikF9gt0g+wH6Ra0Y1sXw87irN3pfgHVmebflztlXXXf0UnzbdCxrKRYopuin17vpGHrWzFsCGoXCdjX00t28epKWLq+Kedpitg8hfq303x1i8WPemhSnDmGjxZWYKeBcunfQ0+k/U7YZRx9Vp3s6QdQVDhg4dwxrmPWThxQqNrwfmHRnL1rJsW6e1/hrNoy971Y1+fxTsdGxheAxa8jo5o1LSyqphC7vwG41McNh6ihB++06kzvOruBjHPddIS3YWGaB9QO3NkWTYDY1vUOb3/IaruoYTFkNHci6w/NzngnFN4McNnRP6erfxHUWaxwjd2blnO/kA/3/DGrtxK97+YWMaDZXe/Ls34RlgoGol0Z1rjjaCcChw/bfFHmq6G+YkWlbechNj+cxe0Kw5zKOmb5dpa3TqkoThpfAtbv9vgaLW7amNpLqmNfHL59qry+97zf/jXb5FFjth3+WUfDNUDb1cA5UvOArBdrrWiH4bX2z8vC3WUAVT7VLkFY8m49Fd8id2nUT7sWFLmIzylz6kXWEY34D1JB/y4KgH6ndUc2qoVZ8j8aKR9/fLyD7nTIa/ZAHwmZ8bviJeFKe53m3K98Na6iKx4AogS4CEp4/Ynb7Jm5IDrvebLA3c5MQBeB7jRLTpA9paeljXslF/GVU9ZpYzMdB8YcIY/e5S6U3EWr1T4WRGfY2a48pCWDMR1IQFAPSScUuvbCtwBCGw2lAlNepRI9QaoQKbqnKmzFjVSNsSTVYCMTUgM85bzUGDv5MTWx8PUpTU1xjN3y+a0wjn2JglAZACMBSgXOnEklpvxMFdoK/VRFsFiVqrEX71MNgdIkNSBblqXGhMqDqYlnsUJqSnRsv1+0Ffax58li9yiIFZEKKgzQG6IazpUVgDsnaqBHLIjt719cEDSTm0AjjSjqbI2N1ZL5+jfLqVouIFEqmY6Iv/8baeOuNsBoA1Kh+PEeWS6Es3yCoxEcSzU5V/98c63zQDFNEuXkwZOpBfRTy1LKKSXqw9N0gZiwOUkSctG/uBQJaursSeZe+i2MbELGHO/86FNLmbnMzOT2hCRtp9gil5Zx1WPcMF1m8+w/CbYv4WCG5IO/nyQZEaEcFqCJ3MJKMjLsTSf5YpXE2fyo8qC6BpUj52ONvNyy9c31td9owDznt42NjmCppDnYiCb42Pbb9Rm4v/oe/d5sOuE0aW56v/Xiclc+ZM+SRkT/7G/XTr3R9bMlicQ6A+Fchm9GI6UUevfuTm0YKEDNbWp50ZSZJz2230TEbQaFxUdHO5bPv/53Nn+VA+AsMa59n/+E1aI7SxBs1Pa/eBMJVGrQCypxRT1KQza/eIf2up5AYPx9UGIqmUqm9DsUxuRFlZbIcxc4dyQtdh+uVp903NFqKd555BvLad95oUUQpVrNxXeH+5uLtsCdQpUef75OpHLKaeXTvnls79E7+O2/L7uMgg8P+fRg95C9nXPx4ufhS3fysBUo41ZXIz4+KYieJQae/18n1kY/P/h09OC7Dz+8e7jelaAL9l1xA5/NuSzRyMl+CmegG/FdVeT47y6LBJH/RatiaVAh8JfdmCw6XsKiJmbXWgppBA1U15djyhl+hw3+RUreRo2aQa/TjcijxeCal0nM3g4AqdsS8eAMrJJVrR4FZgdTp+Fb2px5K2/qMXQD98YO0Q1KYcFuWHi2tNaWU08J2BNu4ZBiqMUV6iDI2mjIG5ts4ybPGiafwFjj2Gilia6yJSSjtespo8A/CY13car8Nzd5QVkSJIQe1gZOrk5EI9JpF0TYrG80Q9ctvYo7KDx+WP106NgqvNksnEIv3j3Q2gIyG57KfmIfikcHwpOg8a3P2tomHer1aguSkBg+RsGgGcBlqbUjwhoGckYQ6T7x4jjGaNklkKzIlrwFQ4q02M2ro/pQAE7HYoFJ57bTOUETr5pjq6CQCa97kmRuCQLLkxUyfMe1KRof+D7kzMXHZEAL0NDJMTQiiFkRg4aJpJ1u01ysunnIQNw06FCEVDLvdMOdwX96bseFIGIoNhtoNzunYa2oVwPKCiMXg2rDkabAYLxH4i2s1Gvyg9JByJXfaRF/zqqU7MWdkND4B+qXB49e7Lw4e7G3cwK+1iz7ikPr8Q6RU7VTUZZ0a+4lEvU0nORpWEtL8DwXHzhEjKgUv5BopbRJ7Kjfy69TaJpYFOGg5ETuOgbRAaPPmfVEicwEg7lJDmuYKIu57XIQ7mzxa02u6weYCqe9qzorAzsKoEDW7aAkvyRQLgqmyt3kwB+xYPsugpfYqvrWjCMpH6Rb8ICqunRK9mvXOEpx9BIVRHBzDp8Sit1JHxnY/NosdczXHWikXT+x0ogZAmWxoWuAia9WFKJ+1DcqltLKgoHY8KuM8njpEs2uotYEHrZuDWjIjVGiUO0GxYhhAuKiTbpcqQyjsAkhgl/hWtyh+gfdOJIHnsVh/Y5PG8HGbqoazkOe5WTK6EgS2y41MvfHmyNSaoStsNqap/JGrYAQJp11mkbYPbgzMbAO3U1xAcLH//Tg6MOLk1MyFOjvKaG9Sb8SQz813eI56jEWWug2cpARWNA3bgo3KRIiEnkxxACvNn8TK8REZib6wK7bYLe5fQhKBQoL746BGY3ia6TUlb5IKaaeuuVv3hiW1xnbSo3cizR5JwuzqemnCIgKLG7VpCQ1VgcAFsZIhwTzN6O2AJhKoR3iSG1hOpMwWaLG3Oybk+WKa32URAPITFJPweiBUJPAplGxhc1fNlgfPLN6Yl5hM6l0W6RCY63lY3euGVsxbyWxFUImxYAYmVB/9eTTBKRdpF6gJKPKiXpX8+rWedoN17OwuIn6kFNXgSzKaeYh08XR/OL/Fyte0qjvtKycj1YndNYc9ImkFysKUFgHlv5Sh5N95idnR1SENotH9DdrVPI01zce5Iw4NVq8ydmYM1d/CTcGHMqFuA0rvbmCrbeOqfeKhYg1maHO/GXc4Ylp/QFR11u3Vs+Dv2QAEr0RTusYVCeOlKY3VKqaSeiyL4IG02CypnO0SeHbGlTScGHhUYiAivJswSNZPV+CQ9UbVI56UgS1LBNSqK2TfGlIKBriuOlbZ2HnprEAHR63WcSrlt1xrG2usXkuurM5ZLF/BiGGqk8N+x6neYdKJtxJsmnFG9dVbyl92QZAvRn23rhEupQeWKWrTrvH/8iF9GgJxNgolu0B3C6M6z/HJVXcGUTTKXqKAH7ml01qXKxCQV182x6zDA0M4GlwbNRKW8xF35HzzcanFX4hdIIhjdEVtvl5WM3c3F48//rPgsvTE58CNF1p5s/9ne/LS71XdgweVVMMWB8Q4tbghrkdIisssfHKE6/Qcv66D3DOy+ncb789tUwyiGaxBBQDfk22lIGkG0xIelL/14+CxBtpClNQg+Q2bejTaZ1LBq0jeVSRkMSFC1Tcp4euYKqajYLNUsqrYoJJIsWDwNDSdKdOMlNUau+mHmpl+45/1UdOWVHcL7x4pToSsKzQAE8pDU0D0tJjyUZXQNrLnV7r3roESYBGD6TK7NJhUu8aeBnrMaVanZWykywpKyEFCsp4US6CpfGuvUEhBK100L4WW6rGkHh/RaA07zbtecNsFynruSdiI2aBMNxkGDhiGtwVHS8NJVG22AOjV5MOkrs5DjOdhUK6yf70fMXQ0IvpwIII0Uh1QxJSYeqeAZP0AdNXaOl4pPDFlIOA3KCU8wrysYxqI4+dAGYwD2RDboLb6K9chgfTBxF4Kbq0KJhW4Og0eR0mz2mXYSgQZR4yphFSMvFWacy9whAzFLj2xkGBkaJhHJzsKmxGqWXpxuN37FqzqX/TVl827QCTvzs5E9z4V5T1TfFvT0KRQNQRmYF+9M821gSNav3z3+cluBsCo+khTB3L2rhawm8CzCqMPz94sFvjD8XUUTpb2/XVxqvy6ccrFY6z2O7jPGFHEZ/+XUKa4F508ffzN1jMy3xnoPIM2lHIxrHAbv58ML9lwcEtuIOHp9RZBMI6vIg/i0Nisq1hKJ/ekJaUirS6OG+PG74z2KdYCZ80Mmp0vm9tJBqtSQCeGdGq4cDNIDgB2awgp8teJSbGQuMoIfD2wHl9jVzoyLP1gpRu0rOrwJlxJjxlIMAU7wmKZhezzo+i05QPdMpNlZWCQo3pVfvHd0Qul0bJMVCiYBEIlKSKBiGUwBOFoIUpSJCeUtcAjJ0snPUVf195bggiraT97LknDqhdReaCWCVG6WJ2LFQtR7cjX1BVPRJcMIdXjFnQnUJiK6qMxWkSeokYNpsBIgvfQPmoShBz30GK0n9dXw2o2nUKnQHrirbuaP5Am4PC51zxDVWXCmEsG4gLXww4DLjMXNzVyHEJdDygWx2BH1ivsSDvBSnZmQP43eFk+Cq2xr+CRgPKOYO0Fmdzad+J0zV49n/daTXNAuUkkAGclRBYv7BXeTtAA2FnNLOIMz1YYB5pSHD/EgC+imWXFRQWlb1DEwUXI2jmRw4qsV2A7FY1jUXUl0PE+RcV2puGeeqB7/etQiOOFeMFiLgFwfsxVbYfgOIzutFVkQ3qIt7rfCMDLBh8nI0sw/FaZTnKFBjT08QcQtXjHs9MhLxYMgMLYSIw+VZZnqb+UhpimCtZFl4ZAt0xBinVgnQeplXcwhMNkQTWmh5z2hlDM/IpaDAZAx5TGmNw32HSduQAYZIe+Xvas0aAPmnVKYliL4ejKUSUzO6ggHvwwNDXb+zCBSzCSHhIbyYhpMZ6O9IjyQ9eHfo/9MeLZNgHzhki4AyFdR/78LCD5Jfo58EjpaygjvGCvnQ1wBREf5EyfW5gaTgnuIhw69WiWwy4gCc9zcrafViNdIPsYJvUXweAGRjEc1aYigxpbbMxwRwSRgaVzBhAq2eYG57IYPNbndgTUb+htElbBhQAnnnLTEG5ZlDjhLsJoZfRew4yIVt9qmPQdGpjO8EF6/xh3ov3tqOeIrAeLY0Yg8RnEdFHHStcGJBlUVbI8ZKV3oukM0Ucz4+Gpxn5ey45wBy449KpeQAsnFBczwHJDVAjeC6OAL3M82AMOqAkKDSBpFKYQrpUGcxBlCawGtTH3yCJmckK6q2dpoWSetpwri0wMLDAPzJdyUP2ko6weMN7qruj4hz+wB5TuLZzewoVixJLB8pODXci5D/bi0F9UV6iN8YoYr3kTIWkvzgbqkMgjGAQUVlO80CyWJdFVCXmnJCij/TOphpZtGEA98Zvu4KmG/lsgd6Q3oy89DaykaFY2D1nwiHY0wWeGuxAfGMzd+ZJCQx/uAP1ImlWQlgmh10tmZ3wcUI6G8LOwaonSeqFIeRKgFMG/rFMZvTK98b50YYyfKgRM5bWUzyYSLR3wRuQ3IILIcRgxQFu+PQt8nYBJsHKyPcCMU4fgY88qjmHyxBkEWzLuZgGxCxwJYFHxLF6Aj8LOYXOO+26pF3vjZJLIHMLlWNRm5aWQ+btEFrHDD0nC4RItmJpBtqh87OblfnIvKeUAyuaF7We6IaW0WhfiBNflImsGC8V211CntnTy5GRHAoieyO+ibmY4EEqKJ5lwqzIrteKXSGJ4W2ld5ljRXrqBlGZ2JYUKOnr5FZcfm/lspYcXqX4VFbyB+bo8QAs4gYv7OPHaubLINTm9FykZvRcYqLAnCbg7WLt+oyR95z73RsZqzHj2q8eKkdLvXBvcBhNI6Numc628wWlwlvUjRHpxnJLbJpfJU03ILEwmswWK4JiOEFSNMNic7g8vkAoEkukMjkolCq1RqvTG4wms8VqsztgMzyf168l/yq12xu+xysrhuV4QZRkRTWazDAbPtOtOw+e/PfRGHMAAAA=) format('woff2')}
+@font-face{font-family:'DSEG14 Classic';font-weight:700;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+
+:root{
+  /* VFD phosphor palette pulled from the TS-450S display */
+  --grn:#54ff86;       /* primary numerics (Kenwood green) */
+  --grn-dim:#1f6a3a;
+  --cyn:#33e6e6;       /* analog scales / units / labels */
+  --amb:#ffaf3c;       /* NOTCH / FAST / secondary labels */
+  --red:#ff4d4d;       /* alerts, IFR, needle */
+  --blu:#5cb6ff;       /* MVFR */
+  --mag:#ff6cf0;       /* LIFR */
+  --ghost:rgba(84,255,134,.11);  /* unlit phosphor segment */
+  --ghost-c:rgba(51,230,230,.10);
+
+  --vfd-bg:#03070a;
+  /* gray molded-plastic housing — medium warm gray, matte (from the TS-450S) */
+  --case:#605f58;
+  --case-hi:#74736b;
+  --case-lo:#434239;
+  --case-deep:#2e2d28;
+  --ink:#eceee4;        /* silkscreen white */
+  --ink-dim:#c2c4b8;
+  --ink-amb:#e7a23a;    /* amber function silkscreen */
+  --label:#8a8f80;
+
+  --mono:"SFMono-Regular",ui-monospace,"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;
+  --seg-font:'DSEG14 Classic',"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(120% 120% at 50% 0%,#1b1d18 0%,#0a0b09 55%,#040403 100%);
+  color:var(--label);
+  font-family:var(--seg-font);
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- the radio chassis: gray molded plastic ---------- */
+.rig{
+  width:min(1200px,100%);
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,rgba(0,0,0,.018) 2px 4px),
+    linear-gradient(180deg,var(--case-hi) 0%,var(--case) 5%,var(--case) 90%,var(--case-lo) 98%,var(--case-deep) 100%);
+  border-radius:16px;
+  padding:0 0 14px;
+  box-shadow:
+    0 36px 80px rgba(0,0,0,.72),
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -3px 8px rgba(0,0,0,.5),
+    inset 3px 0 6px rgba(0,0,0,.2),
+    inset -3px 0 6px rgba(0,0,0,.2);
+  border:1px solid #2c2b26;
+  position:relative;
+}
+/* corner screws */
+.screw{position:absolute;width:11px;height:11px;border-radius:50%;z-index:9;
+  background:radial-gradient(circle at 38% 32%,#b9bbb0,#6e6f66 55%,#3c3d36 100%);
+  box-shadow:inset 0 0 2px rgba(0,0,0,.6),0 1px 1px rgba(0,0,0,.4);}
+.screw::after{content:"";position:absolute;inset:3px;border-top:1px solid rgba(0,0,0,.45);transform:rotate(35deg)}
+.screw.tl{top:9px;left:9px}.screw.tr{top:9px;right:9px}
+.screw.bl{bottom:9px;left:9px}.screw.br{bottom:9px;right:9px}
+
+/* top molding: vents + branding */
+.rig-top{position:relative;display:flex;align-items:center;gap:16px;
+  padding:13px 26px 12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.06) 60%,rgba(0,0,0,.16));
+  border-bottom:1px solid rgba(0,0,0,.3);border-radius:16px 16px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.vents{display:flex;gap:3px;margin-left:6px}
+.vents i{display:block;width:2px;height:16px;border-radius:1px;
+  background:linear-gradient(180deg,#3a3b34,#5c5d55);box-shadow:1px 0 0 rgba(255,255,255,.14)}
+.brand{font-weight:800;letter-spacing:.06em;font-size:20px;
+  font-family:var(--seg-font);
+  color:#2b2c26;
+  text-shadow:0 1px 0 rgba(255,255,255,.45),0 -1px 0 rgba(0,0,0,.25)}
+.brand .reg{font-size:10px;vertical-align:super}
+.namebadge{display:flex;flex-direction:column;line-height:1.25}
+.model{font-size:13px;letter-spacing:.36em;color:#23241f;font-weight:800;
+  text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.subbrand{font-size:9px;letter-spacing:.26em;color:#4a4b43;
+  text-shadow:0 1px 0 rgba(255,255,255,.3)}
+.onair{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:9.5px;
+  letter-spacing:.22em;color:#33342d;text-shadow:0 1px 0 rgba(255,255,255,.3)}
+.onair .dot{width:9px;height:9px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 5px var(--red),0 0 12px var(--red),inset 0 0 2px #fff6;
+  animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* main body: control columns flank the display */
+.rig-body{display:grid;grid-template-columns:118px 1fr 156px;gap:14px;
+  align-items:stretch;padding:16px 20px 6px}
+
+/* silkscreen labels */
+.sk{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  text-shadow:0 -1px 0 rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.18);font-weight:700}
+.sk.amb{color:var(--ink-amb)}
+.sk.dim{color:var(--ink-dim);font-weight:400}
+
+/* control columns */
+.ctl-col{display:flex;flex-direction:column;align-items:center;gap:13px;padding-top:4px}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ctl .sk{text-align:center}
+
+/* knobs */
+.knob{position:relative;border-radius:50%;
+  background:
+    radial-gradient(circle at 40% 30%,#5b5c54 0%,#3a3b34 46%,#202019 78%,#15150f 100%);
+  box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.14),
+    inset 0 -4px 7px rgba(0,0,0,.6),0 0 0 3px rgba(0,0,0,.18);}
+.knob::before{content:"";position:absolute;inset:14%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.05) 0deg 3deg,rgba(0,0,0,.06) 3deg 6deg);
+  opacity:.5}
+.knob .ptr{position:absolute;left:50%;top:8%;width:2px;height:30%;border-radius:1px;
+  background:linear-gradient(#e9eadf,#a9aa9f);transform:translateX(-50%);
+  box-shadow:0 0 2px rgba(0,0,0,.5)}
+.knob.k-sm{width:34px;height:34px}
+.knob.k-md{width:48px;height:48px}
+.knob.k-conc{width:58px;height:58px}
+.knob.k-conc .inner{position:absolute;inset:24%;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%,#6a6b62,#2a2b24 80%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.18),inset 0 -2px 4px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4)}
+.knob.k-conc .inner .ptr2{position:absolute;left:50%;top:10%;width:2px;height:34%;
+  background:#e9eadf;transform:translateX(-50%)}
+/* big main tuning dial */
+.dial{width:128px;height:128px;border-radius:50%;position:relative;margin:2px auto 0;
+  background:
+    radial-gradient(circle at 42% 30%,#54554d 0%,#34352e 40%,#1c1d16 76%,#101009 100%);
+  box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 3px 5px rgba(255,255,255,.13),
+    inset 0 -6px 12px rgba(0,0,0,.65),0 0 0 4px rgba(0,0,0,.22),0 0 0 6px rgba(255,255,255,.06)}
+.dial::before{content:"";position:absolute;inset:9%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.045) 0deg 2deg,rgba(0,0,0,.07) 2deg 4deg)}
+.dial .dimple{position:absolute;width:16px;height:16px;border-radius:50%;top:50%;left:14%;
+  transform:translateY(-50%);
+  background:radial-gradient(circle at 40% 35%,#1a1a14,#000 80%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.15),inset 0 -1px 3px #000}
+.dial .skirt{position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(0,0,0,.3);
+  pointer-events:none}
+
+/* jacks */
+.jack{width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#2a2b24,#0a0a06 70%);
+  box-shadow:inset 0 0 3px #000,0 1px 1px rgba(255,255,255,.12),0 0 0 2px rgba(0,0,0,.25)}
+.jack-row{display:flex;gap:12px;align-items:flex-end}
+.jack-row .ctl{gap:4px}
+
+/* ---------- the display, standalone (no housing) ---------- */
+.screen{
+  padding:0;display:flex;flex-direction:column;
+  width:min(1000px,100%);border-radius:10px;
+  border:1px solid #0a1410;
+  box-shadow:
+    inset 0 0 0 2px #060f0b,                    /* inner black mask */
+    inset 0 0 70px rgba(0,0,0,.9),              /* vignette */
+    inset 0 0 46px rgba(40,200,130,.08),        /* inner phosphor ambient */
+    0 0 34px rgba(40,220,140,.18),              /* green halo into the dark */
+    0 0 90px rgba(40,220,140,.07),
+    0 26px 70px rgba(0,0,0,.6);                 /* soft drop */
+}
+/* drop the plastic-overhang top shadow; keep only the glass sheen */
+.screen::after{background:linear-gradient(118deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,255,255,.03) 100%)}
+.sec-status .cell{padding:4px 12px;display:flex;justify-content:flex-end}
+
+/* each glass window is sunk into the plastic; the face overhangs its edges */
+.win{
+  position:relative;border-radius:6px;overflow:hidden;z-index:0;
+  background:
+    radial-gradient(120% 140% at 50% 46%,rgba(40,160,115,.11) 0%,rgba(8,28,22,.55) 46%,var(--vfd-bg) 76%),
+    var(--vfd-bg);
+  padding:13px 14px 12px;
+  border:1px solid #05100b;
+  box-shadow:
+    inset 0 0 0 2px #060f0b,                      /* black mask just inside the cutout */
+    inset 0 4px 6px rgba(0,0,0,.95),              /* plastic overhang shadow across top of screen */
+    inset 0 12px 18px -8px rgba(0,0,0,.85),       /* deeper soft overhang falloff */
+    inset 4px 0 8px -4px rgba(0,0,0,.7),          /* left inner wall in shadow */
+    inset -4px 0 8px -4px rgba(0,0,0,.7),         /* right inner wall in shadow */
+    inset 0 -3px 6px -2px rgba(0,0,0,.55),        /* bottom inner wall */
+    inset 0 -1px 0 rgba(120,210,160,.12),         /* phosphor catching the lower bevel */
+    inset 0 0 34px rgba(40,200,130,.09),          /* ambient glow inside the well */
+    0 -1px 0 rgba(0,0,0,.5),                      /* top cutout edge sits in shadow */
+    0 2px 1px rgba(255,255,255,.13),              /* lower lip of the cutout catches light */
+    0 5px 7px -2px rgba(0,0,0,.55);               /* the opening's drop into the plastic */
+}
+.win::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.14) 2px 3px);
+  mix-blend-mode:multiply;opacity:.45}
+/* glass sheen + the soft shadow the overhanging plastic lip casts down the glass */
+.win::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 26px),
+    linear-gradient(118deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,255,255,.03) 100%)}
+.win > *{position:relative;z-index:4}
+
+/* internal zones, divided by grooves engraved into the glass */
+.srow{display:flex}
+.srow + .srow{border-top:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(110,235,165,.06)}
+.cell{flex:1 1 0;min-width:0;padding:6px 10px;position:relative}
+.cell.vdiv{border-left:1px solid rgba(0,0,0,.55);box-shadow:inset 1px 0 0 rgba(110,235,165,.06)}
+.sec-top .c-wind{flex:2;display:flex;flex-direction:column;justify-content:center}
+.sec-top .c-gauge{flex:1;display:flex;align-items:center;justify-content:center}
+.sec-top .c-gauge .gauge{max-width:158px;width:100%}
+.sec-hero .c-local{flex:1.5}
+.sec-hero .c-utc{flex:1.15}
+.sec-hero .c-temp{flex:1}
+.celllabel{font-size:9px;letter-spacing:.1em;color:var(--cyn);opacity:.88;margin-bottom:2px;
+  text-shadow:0 0 5px rgba(51,230,230,.4)}
+.subline.cyn{color:var(--cyn);text-shadow:0 0 5px rgba(51,230,230,.4)}
+
+/* ---------- seven-segment engine (thin, high-glow) ---------- */
+.seg-row{display:inline-flex;align-items:flex-end;gap:.12em;line-height:1;
+  filter:drop-shadow(0 0 5px var(--seg-col,var(--grn))) drop-shadow(0 0 12px var(--seg-col,var(--grn)))}
+.seg-digit{position:relative;display:inline-block;
+  width:calc(var(--dh,40px)*0.56);height:var(--dh,40px)}
+.seg{position:absolute;background:var(--ghost)}
+.seg.on{background:var(--seg-col,var(--grn));
+  filter:drop-shadow(0 0 1px var(--seg-col,var(--grn))) drop-shadow(0 0 2px var(--seg-col,var(--grn)))}
+.seg.seg-a,.seg.seg-g,.seg.seg-d{
+  left:calc(var(--dh)*0.06);width:calc(var(--dh)*0.44);height:calc(var(--dh)*0.085);
+  clip-path:polygon(0 50%,12% 0,88% 0,100% 50%,88% 100%,12% 100%)}
+.seg.seg-a{top:0}
+.seg.seg-g{top:calc(var(--dh)*0.4575)}
+.seg.seg-d{top:calc(var(--dh)*0.915)}
+.seg.seg-f,.seg.seg-b,.seg.seg-e,.seg.seg-c{
+  width:calc(var(--dh)*0.085);height:calc(var(--dh)*0.39);
+  clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.seg.seg-f{top:calc(var(--dh)*0.05);left:0}
+.seg.seg-b{top:calc(var(--dh)*0.05);left:calc(var(--dh)*0.475)}
+.seg.seg-e{top:calc(var(--dh)*0.515);left:0}
+.seg.seg-c{top:calc(var(--dh)*0.515);left:calc(var(--dh)*0.475)}
+.dp{position:absolute;right:calc(var(--dh)*-0.05);bottom:0;
+  width:calc(var(--dh)*0.10);height:calc(var(--dh)*0.10);border-radius:50%;background:var(--ghost)}
+.dp.on{background:var(--seg-col,var(--grn));
+  filter:drop-shadow(0 0 2px var(--seg-col,var(--grn)))}
+.seg-colon{position:relative;display:inline-block;width:calc(var(--dh)*0.20);height:var(--dh)}
+.seg-colon .dot{position:absolute;left:25%;width:calc(var(--dh)*0.10);height:calc(var(--dh)*0.10);
+  border-radius:50%;background:var(--ghost)}
+.seg-colon .dot.on{background:var(--seg-col,var(--grn));
+  filter:drop-shadow(0 0 2px var(--seg-col,var(--grn)))}
+.seg-colon .dot:nth-child(1){top:30%}
+.seg-colon .dot:nth-child(2){top:62%}
+.cyan-seg{--seg-col:var(--cyn)}
+.amb-seg{--seg-col:var(--amb)}
+.red-seg{--seg-col:var(--red)}
+
+/* ---------- top bar: wind bargraph + pressure gauge ---------- */
+.topbar{display:grid;grid-template-columns:1fr 168px;gap:14px;align-items:end}
+.barwrap{display:flex;flex-direction:column;gap:3px}
+.scale{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.05em;color:var(--cyn);
+  text-shadow:0 0 4px rgba(51,230,230,.5)}
+.bargraph{display:flex;gap:2px;height:38px;align-items:stretch}
+.blk{flex:1;background:var(--ghost);border-radius:1px}
+.blk.on{filter:drop-shadow(0 0 2px currentColor)}
+.blk.g{color:var(--grn)} .blk.a{color:var(--amb)} .blk.r{color:var(--red)}
+.blk.on.g{background:var(--grn)} .blk.on.a{background:var(--amb)} .blk.on.r{background:var(--red)}
+.blk.gust{background:var(--cyn)!important;filter:drop-shadow(0 0 4px var(--cyn))}
+.barlabels{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:var(--label)}
+.barlabels b{color:var(--grn);text-shadow:0 0 5px rgba(84,255,134,.6);font-weight:400}
+
+.gauge{position:relative}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge .glabel{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:8.5px;
+  letter-spacing:.2em;color:var(--cyn);text-shadow:0 0 4px rgba(51,230,230,.5)}
+.gauge .gval{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:11px;
+  letter-spacing:.08em;color:var(--grn);text-shadow:0 0 6px rgba(84,255,134,.6)}
+
+/* ---------- hero: clock + temperature ---------- */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:4px 2px 2px;border-top:1px solid rgba(84,255,134,.08);border-bottom:1px solid rgba(84,255,134,.08)}
+.clock-wrap{display:flex;flex-direction:column;gap:6px}
+.subline{font-size:10px;letter-spacing:.26em;color:var(--cyn);
+  text-shadow:0 0 5px rgba(51,230,230,.45)}
+.subline .call{color:var(--amb);text-shadow:0 0 5px rgba(255,175,60,.5)}
+.temp-wrap{display:flex;align-items:flex-start;gap:6px}
+.temp-wrap .unit{font-size:13px;letter-spacing:.1em;color:var(--cyn);margin-top:6px;
+  text-shadow:0 0 5px rgba(51,230,230,.5)}
+.temp-cap{font-size:9px;letter-spacing:.22em;color:var(--label);text-align:right}
+.temp-cap b{color:var(--grn);font-weight:400;text-shadow:0 0 5px rgba(84,255,134,.5)}
+
+/* ---------- mode indicator strip ---------- */
+.modes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:11px;
+  letter-spacing:.12em;padding:1px 2px}
+.mi{color:var(--ghost);transition:none}
+.mi.off{color:rgba(120,140,120,.22)}
+.mi.on{color:var(--grn);text-shadow:0 0 3px var(--grn),0 0 8px rgba(84,255,134,.6)}
+.mi.on.blu{color:var(--blu);text-shadow:0 0 3px var(--blu),0 0 8px rgba(92,182,255,.6)}
+.mi.on.red{color:var(--red);text-shadow:0 0 3px var(--red),0 0 8px rgba(255,77,77,.6)}
+.mi.on.mag{color:var(--mag);text-shadow:0 0 3px var(--mag),0 0 8px rgba(255,108,240,.6)}
+.mi.on.amb{color:var(--amb);text-shadow:0 0 3px var(--amb),0 0 8px rgba(255,175,60,.6)}
+.mi.on.cyn{color:var(--cyn);text-shadow:0 0 3px var(--cyn),0 0 8px rgba(51,230,230,.6)}
+.misep{color:rgba(120,140,120,.28);font-size:10px}
+
+/* ---------- panel grid ---------- */
+.panels{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.panel{position:relative}
+.panel h2{font-size:10px;letter-spacing:.24em;color:var(--cyn);font-weight:400;
+  text-shadow:0 0 6px rgba(51,230,230,.45);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.panel h2 .sub{color:var(--label);letter-spacing:.14em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:11px;align-items:center}
+.kv .k{color:var(--label);letter-spacing:.12em}
+.kv .v{color:var(--grn);text-shadow:0 0 5px rgba(84,255,134,.45);letter-spacing:.04em;text-align:left}
+.kv .v.amb{color:var(--amb);text-shadow:0 0 5px rgba(255,175,60,.45)}
+.raw{margin-top:5px;font-size:10px;line-height:1.4;color:var(--amb);letter-spacing:.03em;
+  text-shadow:0 0 4px rgba(255,175,60,.35);white-space:normal;overflow-wrap:anywhere;word-break:break-word;
+  border-top:1px dashed rgba(255,175,60,.18);padding-top:4px}
+.rawlabel{color:var(--label);letter-spacing:.18em}
+
+/* TAF periods */
+.taf-list{display:flex;flex-direction:column;gap:2px;font-size:10.5px}
+.taf-row{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:baseline}
+.taf-row .tt{color:var(--cyn);text-shadow:0 0 4px rgba(51,230,230,.4);letter-spacing:.04em}
+.taf-row .td{color:var(--grn);text-shadow:0 0 4px rgba(84,255,134,.4);letter-spacing:.05em}
+.taf-row .chg{color:var(--amb)}
+
+/* tides */
+.tide-list{display:flex;flex-direction:column;gap:3px}
+.tide-row{display:flex;align-items:center;gap:10px}
+.tide-row .arr{font-size:15px;width:14px;text-align:center}
+.tide-row .arr.h{color:var(--grn);text-shadow:0 0 6px var(--grn)}
+.tide-row .arr.l{color:var(--amb);text-shadow:0 0 6px var(--amb)}
+.tide-row.next{background:rgba(84,255,134,.06);border-radius:3px;margin:0 -4px;padding:1px 4px}
+.tide-row .ttime{flex:0 0 auto}
+.tide-row .tcap{font-size:9px;letter-spacing:.16em;color:var(--label);width:30px}
+.tide-row .tht{margin-left:auto;display:flex;align-items:flex-end;gap:3px}
+.tide-row .tht .u{font-size:9px;color:var(--cyn);margin-bottom:3px;letter-spacing:.1em}
+.tidecurve{margin-top:5px}
+.tidecurve svg{width:100%;height:40px;display:block}
+
+/* sun */
+.sun-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;align-items:center}
+.sun-cell{display:flex;flex-direction:column;gap:1px}
+.sun-cell .lbl{font-size:9px;letter-spacing:.2em;color:var(--label)}
+.sun-cell .lbl.rise{color:var(--amb)}
+.sun-arc{grid-column:1 / -1;margin-top:0}
+.sun-arc svg{width:100%;height:50px;display:block}
+
+/* bottom panel: labeled function buttons on the plastic */
+.rig-bottom{display:flex;align-items:center;gap:16px;padding:8px 22px 4px;flex-wrap:wrap}
+.btn-grid{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end}
+.rbtn{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rbtn .fn{font-size:7px;letter-spacing:.06em;color:var(--ink-amb);min-height:8px;
+  text-shadow:0 1px 0 rgba(0,0,0,.28);font-weight:700}
+.rbtn .cap{font-size:8.5px;letter-spacing:.05em;color:#eceddf;font-weight:700;
+  background:linear-gradient(180deg,#5a5b53 0%,#43443c 55%,#34352e 100%);
+  border:1px solid #232319;border-radius:4px;padding:7px 10px;min-width:34px;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 2px 3px rgba(0,0,0,.5),inset 0 -2px 3px rgba(0,0,0,.45);
+  text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.foot-status{display:flex;align-items:center;gap:7px;font-size:10px;
+  letter-spacing:.06em;color:var(--label);text-shadow:none}
+.foot-status .led{width:8px;height:8px;border-radius:50%;background:var(--grn);
+  box-shadow:0 0 5px var(--grn),0 0 10px rgba(84,255,134,.6),inset 0 0 2px #fff8}
+.foot-status .led.stale{background:var(--amb);box-shadow:0 0 5px var(--amb),0 0 10px rgba(255,175,60,.6)}
+.foot-status b{color:var(--grn);font-weight:400;text-shadow:0 0 5px rgba(84,255,134,.5)}
+
+/* phosphor bloom on ALL lit display text — same glow the active VFR indicator has */
+.screen .cell,
+.screen .cell *{
+  text-shadow:0 0 3px currentColor,0 0 8px currentColor;
+}
+/* unlit mode indicators stay dark (real VFD: off segments don't glow) */
+.screen .mi.off{text-shadow:none}
+/* keep the dense raw ob/forecast legible: a single softer halo */
+.screen .raw,.screen .raw *{text-shadow:0 0 4px currentColor}
+
+@media(max-width:820px){
+  .rig-body{grid-template-columns:1fr;gap:12px}
+  .ctl-col{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}
+  .dial{width:96px;height:96px}
+}
+@media(max-width:720px){
+  .srow{flex-direction:column}
+  .cell.vdiv{border-left:none;border-top:1px solid rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(110,235,165,.06)}
+  .sec-top .c-gauge .gauge{max-width:170px;margin:0 auto}
+}
+
+/* ---------- settings ---------- */
+.cfg-btn{position:fixed;top:14px;right:14px;z-index:50;
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.08);
+  background:rgba(8,10,8,.62);color:var(--label);
+  font-family:var(--mono);font-size:18px;line-height:32px;text-align:center;
+  cursor:pointer;backdrop-filter:blur(4px);opacity:.55;transition:opacity .15s}
+.cfg-btn:hover{opacity:1;color:var(--grn)}
+.cfg-overlay{position:fixed;inset:0;z-index:60;display:none;
+  background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px}
+.cfg-overlay.open{display:flex}
+.cfg-panel{background:#111310;color:var(--ink);
+  border:1px solid #2c2b26;border-radius:10px;
+  max-width:480px;width:100%;padding:22px 22px 18px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.02em;
+  box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.cfg-panel h3{font-family:var(--seg-font);font-size:13px;letter-spacing:.16em;
+  color:var(--grn);margin-bottom:14px;text-transform:uppercase}
+.cfg-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.cfg-row label{font-size:9.5px;letter-spacing:.16em;color:var(--label);text-transform:uppercase}
+.cfg-row input{background:#05070a;color:var(--grn);
+  border:1px solid #2a2d28;border-radius:4px;padding:6px 8px;
+  font-family:var(--mono);font-size:12px}
+.cfg-row input:focus{outline:none;border-color:var(--grn-dim)}
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cfg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.cfg-actions button{background:#1a1d18;color:var(--ink);
+  border:1px solid #2a2d28;border-radius:4px;padding:7px 14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.cfg-actions button.primary{background:var(--grn-dim);color:#eafff0;border-color:var(--grn-dim)}
+.cfg-actions button:hover{filter:brightness(1.15)}
+.cfg-note{font-size:9.5px;color:var(--label);margin-top:8px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<button class="cfg-btn" id="cfg-open" aria-label="settings" title="Settings">⚙</button>
+<div class="cfg-overlay" id="cfg-overlay" role="dialog" aria-modal="true">
+  <form class="cfg-panel" id="cfg-form" onsubmit="return false">
+    <h3>STATION CONFIG</h3>
+    <div class="cfg-grid">
+      <div class="cfg-row"><label>METAR ICAO</label><input id="f-metar" autocomplete="off"></div>
+      <div class="cfg-row"><label>TAF ICAO</label><input id="f-taf" autocomplete="off"></div>
+    </div>
+    <div class="cfg-row"><label>NOAA Tide Station ID</label><input id="f-tide" autocomplete="off"></div>
+    <div class="cfg-row"><label>Tide Station Display Name</label><input id="f-tide-name" autocomplete="off"></div>
+    <div class="cfg-grid">
+      <div class="cfg-row"><label>Latitude</label><input id="f-lat" autocomplete="off" inputmode="decimal"></div>
+      <div class="cfg-row"><label>Longitude</label><input id="f-lon" autocomplete="off" inputmode="decimal"></div>
+    </div>
+    <div class="cfg-row"><label>Callsign</label><input id="f-call" autocomplete="off"></div>
+    <div class="cfg-note">Saved as cookies in this browser. Tide station ID is from tidesandcurrents.noaa.gov.</div>
+    <div class="cfg-actions">
+      <button type="button" id="cfg-reset">Reset</button>
+      <button type="button" id="cfg-cancel">Cancel</button>
+      <button type="submit" class="primary" id="cfg-save">Save &amp; Reload</button>
+    </div>
+  </form>
+</div>
+
+    <div class="win screen">
+
+      <div class="srow sec-top">
+        <div class="cell c-wind">
+          <div class="barwrap">
+            <div class="scale" id="windscale"></div>
+            <div class="bargraph" id="windbar"></div>
+            <div class="barlabels">
+              <span>WIND&nbsp; <b id="wind-dir">---</b>°&nbsp;@&nbsp;<b id="wind-spd">--</b> KT</span>
+              <span>GUST <b id="wind-gst">--</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="cell c-gauge vdiv">
+          <div class="gauge" id="pgauge">
+            <div class="glabel">PRESS · inHg</div>
+            <svg viewBox="0 0 168 96" id="pgauge-svg"></svg>
+            <div class="gval" id="pgauge-val">--.--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="srow sec-hero">
+        <div class="cell c-local">
+          <div class="celllabel" id="localz">LOCAL</div>
+          <div class="seg-row" id="clock" style="--dh:46px"></div>
+          <div class="subline"><span id="dateline">----</span> &nbsp;·&nbsp; <span class="call" id="callsign">W6JSV</span></div>
+        </div>
+        <div class="cell c-utc vdiv">
+          <div class="celllabel">UTC · ZULU</div>
+          <div class="seg-row cyan-seg" id="utc" style="--dh:34px"></div>
+          <div class="subline cyn" id="utcdate">----</div>
+        </div>
+        <div class="cell c-temp vdiv">
+          <div class="celllabel">OUTSIDE AIR</div>
+          <div class="temp-wrap">
+            <div class="seg-row" id="temp" style="--dh:42px"></div>
+            <span class="unit">°C</span>
+          </div>
+          <div class="subline">DEWPT <b id="dewp">--</b>°C</div>
+        </div>
+      </div>
+
+      <div class="srow sec-modes">
+        <div class="cell"><div class="modes" id="modes"></div></div>
+      </div>
+
+      <div class="srow sec-data">
+        <div class="cell panel" id="p-metar">
+          <h2>METAR <span class="sub" id="metar-station">KSQL</span></h2>
+          <div class="kv" id="metar-kv"></div>
+          <div class="raw"><span class="rawlabel">OBS</span> <span id="metar-raw">awaiting data…</span></div>
+        </div>
+        <div class="cell panel vdiv" id="p-taf">
+          <h2>TAF <span class="sub" id="taf-station">KSFO</span></h2>
+          <div class="taf-list" id="taf-list"></div>
+          <div class="raw"><span class="rawlabel">FCST</span> <span id="taf-raw">awaiting data…</span></div>
+        </div>
+      </div>
+
+      <div class="srow sec-data">
+        <div class="cell panel" id="p-tides">
+          <h2>TIDE <span class="sub" id="tide-station">REDWOOD CITY · MLLW</span></h2>
+          <div class="tide-list" id="tide-list"></div>
+          <div class="tidecurve"><svg viewBox="0 0 320 46" id="tide-svg"></svg></div>
+        </div>
+        <div class="cell panel vdiv" id="p-sun">
+          <h2>SOLAR <span class="sub" id="solar-coords">37.51°N 122.25°W</span></h2>
+          <div class="sun-grid">
+            <div class="sun-cell"><span class="lbl rise">▲ SUNRISE</span><div class="seg-row amb-seg" id="sunrise" style="--dh:26px"></div></div>
+            <div class="sun-cell"><span class="lbl">▼ SUNSET</span><div class="seg-row" id="sunset" style="--dh:26px"></div></div>
+            <div class="sun-cell"><span class="lbl">DAY LENGTH</span><div class="seg-row" id="daylen" style="--dh:22px"></div></div>
+            <div class="sun-cell"><span class="lbl">SOLAR NOON</span><div class="seg-row" id="noon" style="--dh:22px"></div></div>
+            <div class="sun-arc"><svg viewBox="0 0 320 62" id="sun-svg"></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="srow sec-status">
+        <div class="cell statusbar">
+          <span class="foot-status" id="footstat"><span class="led"></span>DATA <b>--</b> · UPD <b id="age">--</b></span>
+        </div>
+      </div>
+
+    </div><!-- /screen -->
+
+<script>
+/* ---------- seven-segment renderer ---------- */
+const SEGS=['a','b','c','d','e','f','g'];
+const MAP={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg',
+  '6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg','-':'g',' ':'','_':'d'};
+function digitHTML(ch,dp){
+  const lit=MAP[ch]??'';
+  let s='<span class="seg-digit">';
+  for(const g of SEGS) s+=`<span class="seg seg-${g} ${lit.includes(g)?'on':'off'}"></span>`;
+  s+=`<span class="dp ${dp?'on':'off'}"></span></span>`;
+  return s;
+}
+function segHTML(text){
+  const ch=[...String(text)];let out='';
+  for(let i=0;i<ch.length;i++){
+    const c=ch[i];
+    if(c===':'){out+='<span class="seg-colon"><span class="dot on"></span><span class="dot on"></span></span>';continue;}
+    if(c==='.'){continue;}
+    out+=digitHTML(c,ch[i+1]==='.');
+  }
+  return out;
+}
+function setSeg(id,text){const el=document.getElementById(id);if(el)el.innerHTML=segHTML(text);}
+
+/* ---------- helpers ---------- */
+// Browser-local tz offset: positive seconds east of UTC.
+let tzOff = -new Date().getTimezoneOffset()*60;
+const pad=(n,w=2)=>String(n).padStart(w,'0');
+
+/* ---------- cookies + config ---------- */
+const CFG_DEFAULTS={
+  metar:'KSQL', taf:'KSFO', tide:'9414523', tide_name:'REDWOOD CITY',
+  lat:'37.5119', lon:'-122.2483', callsign:'W6JSV'
+};
+function readCookie(k){
+  const m=document.cookie.match(new RegExp('(?:^|; )'+k.replace(/[.$?*|{}()[\]\\\/+^]/g,'\\$&')+'=([^;]*)'));
+  return m?decodeURIComponent(m[1]):null;
+}
+function writeCookie(k,v){
+  // 1 year, SameSite=Lax. No Secure flag (works on http://localhost too).
+  document.cookie = k+'='+encodeURIComponent(v)+'; Max-Age=31536000; Path=/; SameSite=Lax';
+}
+function applyConfig(cfg){
+  if(!cfg) return;
+  const cs=document.getElementById('callsign'); if(cs) cs.textContent=cfg.callsign||'';
+  const ts=document.getElementById('tide-station');
+  if(ts) ts.textContent=(cfg.tide_name||'').toUpperCase()+' · MLLW';
+  const sc=document.getElementById('solar-coords');
+  if(sc){
+    const ns=cfg.lat>=0?'N':'S', ew=cfg.lon>=0?'E':'W';
+    sc.textContent=Math.abs(cfg.lat).toFixed(2)+'°'+ns+' '+Math.abs(cfg.lon).toFixed(2)+'°'+ew;
+  }
+}
+// Set tz cookie once per load so the server can compute "today" in viewer's tz for sun math.
+writeCookie('tz_offset_secs', String(tzOff));
+const cToF=c=>c==null?null:c*9/5+32;
+function fmtLocalHM(ts){const d=new Date((ts+tzOff)*1000);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());}
+function fmtHMfromString(s){const m=s.match(/(\d{2}):(\d{2})$/);return m?m[1]+':'+m[2]:'--:--';}
+function hoursMins(secs){const h=Math.floor(secs/3600),m=Math.round((secs%3600)/60);return pad(h)+':'+pad(m);}
+
+/* ---------- wind bargraph ---------- */
+const BAR_MAX=30,BAR_N=30;
+function buildScale(){
+  const el=document.getElementById('windscale');
+  el.innerHTML=[0,5,10,15,20,25,30].map(v=>`<span>${v}</span>`).join('');
+}
+function renderBar(spd,gst){
+  const bar=document.getElementById('windbar');
+  spd=spd==null?0:spd;
+  const lit=Math.round((Math.min(spd,BAR_MAX)/BAR_MAX)*BAR_N);
+  const gustIdx=gst==null?-1:Math.round((Math.min(gst,BAR_MAX)/BAR_MAX)*BAR_N)-1;
+  let h='';
+  for(let i=0;i<BAR_N;i++){
+    const frac=i/BAR_N;
+    const cls=frac<0.5?'g':frac<0.78?'a':'r';
+    const on=i<lit?'on':'';
+    const gust=i===gustIdx?'gust':'';
+    h+=`<span class="blk ${cls} ${on} ${gust}"></span>`;
+  }
+  bar.innerHTML=h;
+}
+
+/* ---------- analog pressure gauge ---------- */
+function buildGaugeArc(){
+  const svg=document.getElementById('pgauge-svg');
+  const cx=84,cy=84,r=66;
+  // 29.0 .. 31.0 inHg across a 180° arc (left=low, right=high)
+  let h='';
+  // arc backing
+  h+=`<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="rgba(51,230,230,.22)" stroke-width="2"/>`;
+  for(let i=0;i<=10;i++){
+    const ang=Math.PI-(i/10)*Math.PI;
+    const x1=cx+Math.cos(ang)*r, y1=cy-Math.sin(ang)*r;
+    const inner=r-(i%5===0?10:6);
+    const x2=cx+Math.cos(ang)*inner, y2=cy-Math.sin(ang)*inner;
+    h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--cyn)" stroke-width="${i%5===0?1.6:1}" opacity="${i%5===0?.9:.5}"/>`;
+  }
+  // end labels
+  h+=`<text x="${cx-r+2}" y="${cy-4}" fill="var(--cyn)" font-size="8" font-family="monospace">29</text>`;
+  h+=`<text x="${cx+r-12}" y="${cy-4}" fill="var(--cyn)" font-size="8" font-family="monospace">31</text>`;
+  h+=`<line id="needle" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+12}" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" filter="drop-shadow(0 0 3px var(--red))"/>`;
+  h+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#222" stroke="var(--red)" stroke-width="1.3"/>`;
+  svg.innerHTML=h;
+}
+function setGauge(inhg){
+  const svg=document.getElementById('pgauge-svg');
+  const needle=svg&&svg.querySelector('#needle');
+  document.getElementById('pgauge-val').textContent=inhg==null?'--.--':inhg.toFixed(2);
+  if(!needle)return;
+  const cx=84,cy=84,r=66;
+  const v=inhg==null?30:Math.max(29,Math.min(31,inhg));
+  const frac=(v-29)/2;
+  const ang=Math.PI-frac*Math.PI;
+  const x2=cx+Math.cos(ang)*(r-12), y2=cy-Math.sin(ang)*(r-12);
+  needle.setAttribute('x2',x2.toFixed(1));needle.setAttribute('y2',y2.toFixed(1));
+}
+
+/* ---------- mode indicator strip ---------- */
+const FCAT=['VFR','MVFR','IFR','LIFR'];
+const FCOLOR={VFR:'',MVFR:'blu',IFR:'red',LIFR:'mag'};
+const SKY=['SKC','CLR','FEW','SCT','BKN','OVC','OVX'];
+function renderModes(d){
+  const el=document.getElementById('modes');
+  const cat=d.metar&&d.metar.flt_cat;
+  const cover=d.metar&&(d.metar.cover||'');
+  let h='';
+  FCAT.forEach(f=>{
+    const on=f===cat;
+    h+=`<span class="mi ${on?'on '+(FCOLOR[f]||''):'off'}">${f}</span>`;
+  });
+  h+='<span class="misep">│</span>';
+  SKY.forEach(s=>{
+    const on=cover&&cover.toUpperCase()===s;
+    h+=`<span class="mi ${on?'on cyn':'off'}">${s}</span>`;
+  });
+  h+='<span class="misep">│</span>';
+  // next solar event
+  let solar='AUTO';
+  if(d.sun){
+    const now=Date.now()/1000;
+    if(now<d.sun.sunrise_ts) solar='RISE';
+    else if(now<d.sun.sunset_ts) solar='DAY';
+    else solar='SET';
+  }
+  ['RISE','DAY','SET'].forEach(s=>{
+    h+=`<span class="mi ${s===solar?'on amb':'off'}">${s}</span>`;
+  });
+  el.innerHTML=h;
+}
+
+/* ---------- METAR panel ---------- */
+function renderMetar(d){
+  const m=d.metar;
+  if(!m){return;}
+  document.getElementById('metar-station').textContent=m.station||'KSQL';
+  const tC=m.temp_c==null?null:Math.round(m.temp_c), dC=m.dewp_c==null?null:Math.round(m.dewp_c);
+  const rows=[
+    ['WIND', (m.wdir==null?'VRB':pad(m.wdir,3)+'°')+' @ '+(m.wspd_kt==null?'--':Math.round(m.wspd_kt))+(m.wgst_kt?('G'+Math.round(m.wgst_kt)):'')+' KT'],
+    ['VIS', (m.visib||'--')+' SM'],
+    ['SKY', (m.cover||'--')],
+    ['TEMP/DP', (tC==null?'--':tC)+' / '+(dC==null?'--':dC)+' °C'],
+    ['ALTIM', (m.altim_inhg==null?'--':m.altim_inhg.toFixed(2))+' inHg', 'amb'],
+  ];
+  document.getElementById('metar-kv').innerHTML=rows.map(r=>
+    `<span class="k">${r[0]}</span><span class="v ${r[2]||''}">${r[1]}</span>`).join('');
+  document.getElementById('metar-raw').textContent=m.raw||'--';
+  // hero temp + dewpoint (°C)
+  setSeg('temp', tC==null?'--':String(tC));
+  document.getElementById('dewp').textContent=dC==null?'--':dC;
+  // wind bar + labels
+  renderBar(m.wspd_kt, m.wgst_kt);
+  document.getElementById('wind-dir').textContent=m.wdir==null?'VRB':pad(m.wdir,3);
+  document.getElementById('wind-spd').textContent=m.wspd_kt==null?'--':Math.round(m.wspd_kt);
+  document.getElementById('wind-gst').textContent=m.wgst_kt==null?'--':Math.round(m.wgst_kt);
+  // pressure gauge
+  setGauge(m.altim_inhg);
+}
+
+/* ---------- TAF panel ---------- */
+function renderTaf(d){
+  const t=d.taf;if(!t)return;
+  document.getElementById('taf-station').textContent=t.station||'KSFO';
+  document.getElementById('taf-raw').textContent=t.raw||'--';
+  const now=Date.now()/1000;
+  const periods=(t.periods||[]).filter(p=>p.to>now).slice(0,4);
+  const list=document.getElementById('taf-list');
+  if(!periods.length){list.innerHTML='<div class="taf-row"><span class="td">no active periods</span></div>';return;}
+  list.innerHTML=periods.map(p=>{
+    const tt=fmtLocalHM(p.from);
+    const wind=(p.wdir==null?'VRB':pad(p.wdir,3))+'/'+(p.wspd==null?'--':Math.round(p.wspd))+(p.wgst?('G'+Math.round(p.wgst)):'');
+    const vis=(p.visib||'--');
+    const sky=(p.cover||'')+(p.base?('@'+Math.round(p.base/100)*1):'');
+    const chg=p.change?`<span class="chg">${p.change}</span> `:'';
+    return `<div class="taf-row"><span class="tt">${tt}</span><span class="td">${chg}${wind}KT · ${vis}SM · ${sky}</span></div>`;
+  }).join('');
+}
+
+/* ---------- TIDES panel ---------- */
+function renderTides(d){
+  const t=d.tides;if(!t)return;
+  document.getElementById('tide-station').textContent=(t.name||'')+' · MLLW';
+  const now=Date.now()/1000;
+  const all=(t.events||[]);
+  const upcoming=all.filter(e=>e.ts>now);
+  const next4=upcoming.slice(0,4);
+  const list=document.getElementById('tide-list');
+  list.innerHTML=next4.map((e,i)=>{
+    const isH=e.kind==='H';
+    const time=fmtHMfromString(e.time);
+    return `<div class="tide-row ${i===0?'next':''}">
+       <span class="arr ${isH?'h':'l'}">${isH?'▲':'▼'}</span>
+       <span class="tcap">${isH?'HIGH':'LOW'}</span>
+       <span class="ttime"><span class="seg-row ${isH?'':'amb-seg'}" style="--dh:22px">${segHTML(time)}</span></span>
+       <span class="tht"><span class="seg-row cyan-seg" style="--dh:22px">${segHTML(e.height_ft.toFixed(1))}</span><span class="u">FT</span></span>
+     </div>`;
+  }).join('');
+  renderTideCurve(all);
+}
+function renderTideCurve(events){
+  const svg=document.getElementById('tide-svg');if(!svg)return;
+  if(events.length<2){svg.innerHTML='';return;}
+  const W=320,H=46,pad=4;
+  const t0=events[0].ts, t1=events[events.length-1].ts;
+  const span=Math.max(1,t1-t0);
+  const hs=events.map(e=>e.height_ft);
+  const lo=Math.min(...hs), hi=Math.max(...hs), rng=Math.max(0.5,hi-lo);
+  const X=ts=>pad+((ts-t0)/span)*(W-2*pad);
+  const Y=h=>H-pad-((h-lo)/rng)*(H-2*pad);
+  // cosine interpolation between consecutive hi/lo extrema
+  let dpath='';
+  for(let i=0;i<events.length-1;i++){
+    const a=events[i],b=events[i+1];
+    const steps=14;
+    for(let s=0;s<=steps;s++){
+      const f=s/steps;
+      const ts=a.ts+(b.ts-a.ts)*f;
+      const cf=(1-Math.cos(f*Math.PI))/2;
+      const h=a.height_ft+(b.height_ft-a.height_ft)*cf;
+      dpath+=(i===0&&s===0?'M':'L')+X(ts).toFixed(1)+' '+Y(h).toFixed(1)+' ';
+    }
+  }
+  const nowX=X(Date.now()/1000);
+  let h=`<path d="${dpath}" fill="none" stroke="var(--cyn)" stroke-width="1.6" filter="drop-shadow(0 0 3px var(--cyn))" opacity=".85"/>`;
+  if(nowX>=pad&&nowX<=W-pad){
+    h+=`<line x1="${nowX.toFixed(1)}" y1="0" x2="${nowX.toFixed(1)}" y2="${H}" stroke="var(--grn)" stroke-width="1" opacity=".7"/>`;
+    h+=`<circle cx="${nowX.toFixed(1)}" cy="${H/2}" r="2.4" fill="var(--grn)" filter="drop-shadow(0 0 4px var(--grn))"/>`;
+  }
+  svg.innerHTML=h;
+}
+
+/* ---------- SOLAR panel ---------- */
+function renderSun(d){
+  const s=d.sun;if(!s)return;
+  setSeg('sunrise', fmtLocalHM(s.sunrise_ts));
+  setSeg('sunset', fmtLocalHM(s.sunset_ts));
+  setSeg('daylen', hoursMins(s.day_length_secs));
+  setSeg('noon', fmtLocalHM(s.solar_noon_ts));
+  renderSunArc(s);
+}
+function renderSunArc(s){
+  const svg=document.getElementById('sun-svg');if(!svg)return;
+  const W=320,H=62,pad=14,baseY=H-10,r=H-22;
+  const now=Date.now()/1000;
+  let frac=(now-s.sunrise_ts)/Math.max(1,(s.sunset_ts-s.sunrise_ts));
+  frac=Math.max(0,Math.min(1,frac));
+  let h='';
+  // horizon
+  h+=`<line x1="0" y1="${baseY}" x2="${W}" y2="${baseY}" stroke="rgba(51,230,230,.3)" stroke-width="1"/>`;
+  // arc path (sun track)
+  const cx=W/2, ax=W-2*pad-cx, by=baseY-r;
+  let arc='';
+  for(let i=0;i<=40;i++){
+    const f=i/40, ang=Math.PI-f*Math.PI;
+    const x=cx+Math.cos(ang)*(W/2-pad);
+    const y=baseY-Math.sin(ang)*r;
+    arc+=(i===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+  }
+  h+=`<path d="${arc}" fill="none" stroke="rgba(255,175,60,.25)" stroke-width="1" stroke-dasharray="2 3"/>`;
+  // sun position
+  const ang=Math.PI-frac*Math.PI;
+  const sx=cx+Math.cos(ang)*(W/2-pad);
+  const sy=baseY-Math.sin(ang)*r;
+  const up=(now>=s.sunrise_ts&&now<=s.sunset_ts);
+  const col=up?'var(--amb)':'rgba(120,140,120,.4)';
+  h+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="${col}" filter="${up?'drop-shadow(0 0 6px var(--amb))':''}"/>`;
+  // rise/set ticks
+  h+=`<text x="${pad-2}" y="${baseY+9}" fill="var(--amb)" font-size="7.5" font-family="monospace">RISE</text>`;
+  h+=`<text x="${W-pad-18}" y="${baseY+9}" fill="var(--cyn)" font-size="7.5" font-family="monospace">SET</text>`;
+  svg.innerHTML=h;
+}
+
+/* ---------- clocks: station-local (server offset) + UTC, tick every second ---------- */
+const DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function tickClock(){
+  const d=new Date((Date.now()/1000+tzOff)*1000);
+  setSeg('clock', pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds()));
+  document.getElementById('dateline').textContent=
+    DOW[d.getUTCDay()]+' '+pad(d.getUTCDate())+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear();
+  const u=new Date();
+  setSeg('utc', pad(u.getUTCHours())+':'+pad(u.getUTCMinutes())+':'+pad(u.getUTCSeconds()));
+  document.getElementById('utcdate').textContent=
+    DOW[u.getUTCDay()]+' '+pad(u.getUTCDate())+' '+MON[u.getUTCMonth()]+' Z';
+}
+
+/* ---------- freshness footer ---------- */
+let lastData=null;
+function updateAge(){
+  if(!lastData)return;
+  const tss=[lastData.metar_ts,lastData.taf_ts,lastData.tides_ts].filter(x=>x);
+  if(!tss.length){return;}
+  const newest=Math.max(...tss);
+  const age=Math.floor(Date.now()/1000-newest);
+  const stale=age>660; // >2x refresh
+  const el=document.getElementById('age');
+  el.textContent=age<90?age+'s':Math.floor(age/60)+'m';
+  const statusB=document.querySelector('#footstat b'); // first <b> = DATA state
+  statusB.textContent=stale?'STALE':'LIVE';
+  const led=document.querySelector('#footstat .led');
+  if(led)led.className='led'+(stale?' stale':'');
+}
+
+/* ---------- poll ---------- */
+async function poll(){
+  try{
+    const r=await fetch('/api/env',{cache:'no-store'});
+    const d=await r.json();
+    lastData=d;
+    applyConfig(d.config);
+    renderMetar(d);renderTaf(d);renderTides(d);renderSun(d);renderModes(d);
+    updateAge();
+  }catch(e){console.error('poll failed',e);}
+}
+
+/* ---------- settings overlay ---------- */
+function readResolvedConfig(){
+  const c={};
+  for(const k of Object.keys(CFG_DEFAULTS)) c[k] = readCookie(k) ?? CFG_DEFAULTS[k];
+  return c;
+}
+function fillCfgForm(){
+  const c=readResolvedConfig();
+  document.getElementById('f-metar').value=c.metar;
+  document.getElementById('f-taf').value=c.taf;
+  document.getElementById('f-tide').value=c.tide;
+  document.getElementById('f-tide-name').value=c.tide_name;
+  document.getElementById('f-lat').value=c.lat;
+  document.getElementById('f-lon').value=c.lon;
+  document.getElementById('f-call').value=c.callsign;
+}
+function openCfg(){fillCfgForm();document.getElementById('cfg-overlay').classList.add('open');}
+function closeCfg(){document.getElementById('cfg-overlay').classList.remove('open');}
+document.getElementById('cfg-open').addEventListener('click',openCfg);
+document.getElementById('cfg-cancel').addEventListener('click',closeCfg);
+document.getElementById('cfg-overlay').addEventListener('click',e=>{if(e.target.id==='cfg-overlay')closeCfg();});
+document.getElementById('cfg-reset').addEventListener('click',()=>{
+  for(const k of Object.keys(CFG_DEFAULTS)) writeCookie(k, CFG_DEFAULTS[k]);
+  fillCfgForm();
+});
+document.getElementById('cfg-save').addEventListener('click',()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  writeCookie('metar', v('f-metar').toUpperCase()||CFG_DEFAULTS.metar);
+  writeCookie('taf', v('f-taf').toUpperCase()||CFG_DEFAULTS.taf);
+  writeCookie('tide', v('f-tide')||CFG_DEFAULTS.tide);
+  writeCookie('tide_name', v('f-tide-name')||CFG_DEFAULTS.tide_name);
+  writeCookie('lat', v('f-lat')||CFG_DEFAULTS.lat);
+  writeCookie('lon', v('f-lon')||CFG_DEFAULTS.lon);
+  writeCookie('callsign', v('f-call').toUpperCase()||CFG_DEFAULTS.callsign);
+  location.reload();
+});
+
+/* ---------- boot ---------- */
+// LOCAL label uses the browser's tz (Intl gives a name; fall back to UTC±h).
+(()=>{
+  let zname='UTC'+((tzOff>=0?'+':'')+(tzOff/3600));
+  try{
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date());
+    const tzn=parts.find(p=>p.type==='timeZoneName');
+    if(tzn&&tzn.value) zname=tzn.value;
+  }catch(_){}
+  const lz=document.getElementById('localz'); if(lz) lz.textContent='LOCAL · '+zname;
+})();
+buildScale();buildGaugeArc();tickClock();
+setSeg('temp','--');setSeg('sunrise','--:--');setSeg('sunset','--:--');
+setSeg('daylen','--:--');setSeg('noon','--:--');
+// Apply cached cookie config immediately so the UI isn't stuck on defaults during the first poll.
+applyConfig(Object.fromEntries(Object.entries(readResolvedConfig()).map(([k,v])=>
+  (k==='lat'||k==='lon')?[k,parseFloat(v)]:[k,v]
+)));
+poll();
+setInterval(tickClock,1000);
+setInterval(poll,30000);
+setInterval(updateAge,5000);
+// re-render time-relative bits (tide "next", sun position) each minute
+setInterval(()=>{if(lastData){renderTides(lastData);renderSun(lastData);renderModes(lastData);renderTaf(lastData);}},60000);
+</script>
+</body>
+</html>

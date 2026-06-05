@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "functions": {
+    "api/env.rs": { "maxDuration": 30 },
+    "api/healthz.rs": { "maxDuration": 5 }
+  }
+}
