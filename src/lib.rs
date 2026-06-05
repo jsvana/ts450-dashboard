@@ -25,7 +25,6 @@ pub const DEFAULT_TIDE: &str = "9414523";
 pub const DEFAULT_TIDE_NAME: &str = "REDWOOD CITY";
 pub const DEFAULT_LAT: f64 = 37.5119;
 pub const DEFAULT_LON: f64 = -122.2483;
-pub const DEFAULT_CALLSIGN: &str = "W6JSV";
 
 #[derive(Clone, Serialize)]
 pub struct Config {
@@ -35,7 +34,6 @@ pub struct Config {
     pub tide_name: String,
     pub lat: f64,
     pub lon: f64,
-    pub callsign: String,
     pub tz_offset_secs: i64,
 }
 
@@ -56,9 +54,6 @@ impl Config {
                 .get("lon")
                 .and_then(|s| s.parse().ok())
                 .unwrap_or(DEFAULT_LON),
-            callsign: jar
-                .get("callsign")
-                .unwrap_or_else(|| DEFAULT_CALLSIGN.into()),
             tz_offset_secs: jar
                 .get("tz_offset_secs")
                 .and_then(|s| s.parse().ok())

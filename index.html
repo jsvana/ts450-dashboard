@@ -386,11 +386,14 @@ body{
 
 /* ---------- settings ---------- */
 .cfg-btn{position:fixed;top:14px;right:14px;z-index:50;
-  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.08);
-  background:rgba(8,10,8,.62);color:var(--label);
-  font-family:var(--mono);font-size:18px;line-height:32px;text-align:center;
-  cursor:pointer;backdrop-filter:blur(4px);opacity:.55;transition:opacity .15s}
-.cfg-btn:hover{opacity:1;color:var(--grn)}
+  border:1px solid var(--grn-dim);
+  background:rgba(8,30,15,.85);color:var(--grn);
+  font-family:var(--seg-font);font-size:11px;letter-spacing:.18em;
+  padding:8px 14px;border-radius:6px;cursor:pointer;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.5);
+  transition:filter .15s}
+.cfg-btn:hover{filter:brightness(1.25)}
+.cfg-btn::before{content:"⚙";margin-right:6px;font-family:var(--mono)}
 .cfg-overlay{position:fixed;inset:0;z-index:60;display:none;
   background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px}
 .cfg-overlay.open{display:flex}
@@ -418,7 +421,7 @@ body{
 </style>
 </head>
 <body>
-<button class="cfg-btn" id="cfg-open" aria-label="settings" title="Settings">⚙</button>
+<button class="cfg-btn" id="cfg-open" aria-label="settings" title="Edit station configuration">Stations</button>
 <div class="cfg-overlay" id="cfg-overlay" role="dialog" aria-modal="true">
   <form class="cfg-panel" id="cfg-form" onsubmit="return false">
     <h3>STATION CONFIG</h3>
@@ -432,7 +435,6 @@ body{
       <div class="cfg-row"><label>Latitude</label><input id="f-lat" autocomplete="off" inputmode="decimal"></div>
       <div class="cfg-row"><label>Longitude</label><input id="f-lon" autocomplete="off" inputmode="decimal"></div>
     </div>
-    <div class="cfg-row"><label>Callsign</label><input id="f-call" autocomplete="off"></div>
     <div class="cfg-note">Saved as cookies in this browser. Tide station ID is from tidesandcurrents.noaa.gov.</div>
     <div class="cfg-actions">
       <button type="button" id="cfg-reset">Reset</button>
@@ -468,7 +470,7 @@ body{
         <div class="cell c-local">
           <div class="celllabel" id="localz">LOCAL</div>
           <div class="seg-row" id="clock" style="--dh:46px"></div>
-          <div class="subline"><span id="dateline">----</span> &nbsp;·&nbsp; <span class="call" id="callsign">W6JSV</span></div>
+          <div class="subline"><span id="dateline">----</span></div>
         </div>
         <div class="cell c-utc vdiv">
           <div class="celllabel">UTC · ZULU</div>
@@ -560,7 +562,7 @@ const pad=(n,w=2)=>String(n).padStart(w,'0');
 /* ---------- cookies + config ---------- */
 const CFG_DEFAULTS={
   metar:'KSQL', taf:'KSFO', tide:'9414523', tide_name:'REDWOOD CITY',
-  lat:'37.5119', lon:'-122.2483', callsign:'W6JSV'
+  lat:'37.5119', lon:'-122.2483'
 };
 function readCookie(k){
   const m=document.cookie.match(new RegExp('(?:^|; )'+k.replace(/[.$?*|{}()[\]\\\/+^]/g,'\\$&')+'=([^;]*)'));
@@ -572,7 +574,6 @@ function writeCookie(k,v){
 }
 function applyConfig(cfg){
   if(!cfg) return;
-  const cs=document.getElementById('callsign'); if(cs) cs.textContent=cfg.callsign||'';
   const ts=document.getElementById('tide-station');
   if(ts) ts.textContent=(cfg.tide_name||'').toUpperCase()+' · MLLW';
   const sc=document.getElementById('solar-coords');
@@ -876,7 +877,6 @@ function fillCfgForm(){
   document.getElementById('f-tide-name').value=c.tide_name;
   document.getElementById('f-lat').value=c.lat;
   document.getElementById('f-lon').value=c.lon;
-  document.getElementById('f-call').value=c.callsign;
 }
 function openCfg(){fillCfgForm();document.getElementById('cfg-overlay').classList.add('open');}
 function closeCfg(){document.getElementById('cfg-overlay').classList.remove('open');}
@@ -895,7 +895,6 @@ document.getElementById('cfg-save').addEventListener('click',()=>{
   writeCookie('tide_name', v('f-tide-name')||CFG_DEFAULTS.tide_name);
   writeCookie('lat', v('f-lat')||CFG_DEFAULTS.lat);
   writeCookie('lon', v('f-lon')||CFG_DEFAULTS.lon);
-  writeCookie('callsign', v('f-call').toUpperCase()||CFG_DEFAULTS.callsign);
   location.reload();
 });
 
