@@ -43,7 +43,7 @@ body{
   text-transform:uppercase;
   letter-spacing:.01em;
   display:flex;align-items:center;justify-content:center;
-  padding:18px;min-height:100vh;
+  padding:4px;min-height:100vh;
   -webkit-font-smoothing:antialiased;
 }
 
@@ -158,15 +158,15 @@ body{
 /* ---------- the display, standalone (no housing) ---------- */
 .screen{
   padding:0;display:flex;flex-direction:column;
-  width:min(1000px,100%);border-radius:10px;
+  width:100%;border-radius:8px;
   border:1px solid #0a1410;
   box-shadow:
     inset 0 0 0 2px #060f0b,                    /* inner black mask */
     inset 0 0 70px rgba(0,0,0,.9),              /* vignette */
     inset 0 0 46px rgba(40,200,130,.08),        /* inner phosphor ambient */
-    0 0 34px rgba(40,220,140,.18),              /* green halo into the dark */
-    0 0 90px rgba(40,220,140,.07),
-    0 26px 70px rgba(0,0,0,.6);                 /* soft drop */
+    0 0 22px rgba(40,220,140,.16),              /* green halo into the dark */
+    0 0 60px rgba(40,220,140,.06),
+    0 6px 18px rgba(0,0,0,.45);                 /* soft drop */
 }
 /* drop the plastic-overhang top shadow; keep only the glass sheen */
 .screen::after{background:linear-gradient(118deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,255,255,.03) 100%)}
@@ -178,7 +178,7 @@ body{
   background:
     radial-gradient(120% 140% at 50% 46%,rgba(40,160,115,.11) 0%,rgba(8,28,22,.55) 46%,var(--vfd-bg) 76%),
     var(--vfd-bg);
-  padding:13px 14px 12px;
+  padding:8px 10px 8px;
   border:1px solid #05100b;
   box-shadow:
     inset 0 0 0 2px #060f0b,                      /* black mask just inside the cutout */
@@ -385,15 +385,17 @@ body{
 }
 
 /* ---------- settings ---------- */
-.cfg-btn{position:fixed;top:14px;right:14px;z-index:50;
+.cfg-btn,.units-btn{position:fixed;top:6px;z-index:50;
   border:1px solid var(--grn-dim);
   background:rgba(8,30,15,.85);color:var(--grn);
-  font-family:var(--seg-font);font-size:11px;letter-spacing:.18em;
-  padding:8px 14px;border-radius:6px;cursor:pointer;text-transform:uppercase;
-  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.5);
+  font-family:var(--seg-font);font-size:10px;letter-spacing:.16em;
+  padding:6px 10px;border-radius:5px;cursor:pointer;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 3px 10px rgba(0,0,0,.5);
   transition:filter .15s}
-.cfg-btn:hover{filter:brightness(1.25)}
-.cfg-btn::before{content:"⚙";margin-right:6px;font-family:var(--mono)}
+.cfg-btn{right:6px}
+.units-btn{right:118px}
+.cfg-btn:hover,.units-btn:hover{filter:brightness(1.25)}
+.cfg-btn::before{content:"⚙";margin-right:5px;font-family:var(--mono)}
 .cfg-overlay{position:fixed;inset:0;z-index:60;display:none;
   background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px}
 .cfg-overlay.open{display:flex}
@@ -421,6 +423,7 @@ body{
 </style>
 </head>
 <body>
+<button class="units-btn" id="units-toggle" aria-label="toggle units" title="Toggle imperial / metric units">IMPERIAL</button>
 <button class="cfg-btn" id="cfg-open" aria-label="settings" title="Edit station configuration">Stations</button>
 <div class="cfg-overlay" id="cfg-overlay" role="dialog" aria-modal="true">
   <form class="cfg-panel" id="cfg-form" onsubmit="return false">
@@ -452,14 +455,14 @@ body{
             <div class="scale" id="windscale"></div>
             <div class="bargraph" id="windbar"></div>
             <div class="barlabels">
-              <span>WIND&nbsp; <b id="wind-dir">---</b>°&nbsp;@&nbsp;<b id="wind-spd">--</b> KT</span>
+              <span>WIND&nbsp; <b id="wind-dir">---</b>°&nbsp;@&nbsp;<b id="wind-spd">--</b> <span id="wind-unit">KT</span></span>
               <span>GUST <b id="wind-gst">--</b></span>
             </div>
           </div>
         </div>
         <div class="cell c-gauge vdiv">
           <div class="gauge" id="pgauge">
-            <div class="glabel">PRESS · inHg</div>
+            <div class="glabel">PRESS · <span id="pres-unit">inHg</span></div>
             <svg viewBox="0 0 168 96" id="pgauge-svg"></svg>
             <div class="gval" id="pgauge-val">--.--</div>
           </div>
@@ -481,9 +484,9 @@ body{
           <div class="celllabel">OUTSIDE AIR</div>
           <div class="temp-wrap">
             <div class="seg-row" id="temp" style="--dh:42px"></div>
-            <span class="unit">°C</span>
+            <span class="unit" id="temp-unit">°C</span>
           </div>
-          <div class="subline">DEWPT <b id="dewp">--</b>°C</div>
+          <div class="subline">DEWPT <b id="dewp">--</b><span id="dewp-unit">°C</span></div>
         </div>
       </div>
 
@@ -559,6 +562,35 @@ function setSeg(id,text){const el=document.getElementById(id);if(el)el.innerHTML
 let tzOff = -new Date().getTimezoneOffset()*60;
 const pad=(n,w=2)=>String(n).padStart(w,'0');
 
+/* ---------- units (imperial / metric) ---------- */
+let units = (document.cookie.match(/(?:^|; )units=(metric|imperial)/) || [])[1] || 'imperial';
+const isMetric = () => units === 'metric';
+const tempVal = c => c==null ? null : (isMetric() ? c : c*9/5+32);
+const tempUnit = () => isMetric() ? '°C' : '°F';
+const windScale = () => isMetric()
+  ? { labels:[0,15,30,45,60], max:60, convert:kt=>kt*1.852,   unit:'KM/H' }
+  : { labels:[0,10,20,30,40], max:40, convert:kt=>kt*1.15078, unit:'MPH'  };
+const presVal = inhg => inhg==null ? null : (isMetric() ? inhg*33.8639 : inhg);
+const presUnit = () => isMetric() ? 'hPa' : 'inHg';
+const presFmt = inhg => {
+  const v = presVal(inhg);
+  if (v == null) return isMetric() ? '----' : '--.--';
+  return isMetric() ? String(Math.round(v)) : v.toFixed(2);
+};
+const heightVal = ft => ft==null ? null : (isMetric() ? ft*0.3048 : ft);
+const heightUnit = () => isMetric() ? 'M' : 'FT';
+const heightStr = ft => { const v = heightVal(ft); return v==null ? '--' : v.toFixed(1); };
+const visUnit = () => isMetric() ? 'KM' : 'SM';
+function convertVis(visStr) {
+  if (visStr == null || visStr === '') return '--';
+  const s = String(visStr).trim();
+  if (!isMetric()) return s;
+  const m = s.match(/^([+-]?\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return s;
+  const km = parseFloat(m[1]) * 1.60934;
+  return (km >= 10 ? Math.round(km) : Math.round(km*10)/10) + m[2];
+}
+
 /* ---------- cookies + config ---------- */
 const CFG_DEFAULTS={
   metar:'KSQL', taf:'KSFO', tide:'9414523', tide_name:'REDWOOD CITY',
@@ -584,22 +616,24 @@ function applyConfig(cfg){
 }
 // Set tz cookie once per load so the server can compute "today" in viewer's tz for sun math.
 writeCookie('tz_offset_secs', String(tzOff));
-const cToF=c=>c==null?null:c*9/5+32;
 function fmtLocalHM(ts){const d=new Date((ts+tzOff)*1000);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());}
 function fmtHMfromString(s){const m=s.match(/(\d{2}):(\d{2})$/);return m?m[1]+':'+m[2]:'--:--';}
 function hoursMins(secs){const h=Math.floor(secs/3600),m=Math.round((secs%3600)/60);return pad(h)+':'+pad(m);}
 
 /* ---------- wind bargraph ---------- */
-const BAR_MAX=30,BAR_N=30;
+const BAR_N=30;
 function buildScale(){
   const el=document.getElementById('windscale');
-  el.innerHTML=[0,5,10,15,20,25,30].map(v=>`<span>${v}</span>`).join('');
+  const s=windScale();
+  el.innerHTML=s.labels.map(v=>`<span>${v}</span>`).join('');
 }
-function renderBar(spd,gst){
+function renderBar(spd_kt,gst_kt){
   const bar=document.getElementById('windbar');
-  spd=spd==null?0:spd;
-  const lit=Math.round((Math.min(spd,BAR_MAX)/BAR_MAX)*BAR_N);
-  const gustIdx=gst==null?-1:Math.round((Math.min(gst,BAR_MAX)/BAR_MAX)*BAR_N)-1;
+  const s=windScale();
+  const spd = spd_kt==null ? 0 : s.convert(spd_kt);
+  const gst = gst_kt==null ? null : s.convert(gst_kt);
+  const lit=Math.round((Math.min(spd,s.max)/s.max)*BAR_N);
+  const gustIdx=gst==null?-1:Math.round((Math.min(gst,s.max)/s.max)*BAR_N)-1;
   let h='';
   for(let i=0;i<BAR_N;i++){
     const frac=i/BAR_N;
@@ -626,9 +660,10 @@ function buildGaugeArc(){
     const x2=cx+Math.cos(ang)*inner, y2=cy-Math.sin(ang)*inner;
     h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--cyn)" stroke-width="${i%5===0?1.6:1}" opacity="${i%5===0?.9:.5}"/>`;
   }
-  // end labels
-  h+=`<text x="${cx-r+2}" y="${cy-4}" fill="var(--cyn)" font-size="8" font-family="monospace">29</text>`;
-  h+=`<text x="${cx+r-12}" y="${cy-4}" fill="var(--cyn)" font-size="8" font-family="monospace">31</text>`;
+  // end labels (match unit range: 29..31 inHg or 980..1050 hPa)
+  const [labLo,labHi] = isMetric() ? ['980','1050'] : ['29','31'];
+  h+=`<text x="${cx-r+2}" y="${cy-4}" fill="var(--cyn)" font-size="8" font-family="monospace">${labLo}</text>`;
+  h+=`<text x="${cx+r-12}" y="${cy-4}" fill="var(--cyn)" font-size="8" font-family="monospace">${labHi}</text>`;
   h+=`<line id="needle" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+12}" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" filter="drop-shadow(0 0 3px var(--red))"/>`;
   h+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#222" stroke="var(--red)" stroke-width="1.3"/>`;
   svg.innerHTML=h;
@@ -636,9 +671,10 @@ function buildGaugeArc(){
 function setGauge(inhg){
   const svg=document.getElementById('pgauge-svg');
   const needle=svg&&svg.querySelector('#needle');
-  document.getElementById('pgauge-val').textContent=inhg==null?'--.--':inhg.toFixed(2);
+  document.getElementById('pgauge-val').textContent=presFmt(inhg);
   if(!needle)return;
   const cx=84,cy=84,r=66;
+  // needle angle is unit-independent: the 29..31 inHg span maps 1:1 to the metric 980..1050 hPa span.
   const v=inhg==null?30:Math.max(29,Math.min(31,inhg));
   const frac=(v-29)/2;
   const ang=Math.PI-frac*Math.PI;
@@ -684,27 +720,34 @@ function renderMetar(d){
   const m=d.metar;
   if(!m){return;}
   document.getElementById('metar-station').textContent=m.station||'KSQL';
-  const tC=m.temp_c==null?null:Math.round(m.temp_c), dC=m.dewp_c==null?null:Math.round(m.dewp_c);
+  const s=windScale();
+  const tDisp = v => v==null ? '--' : Math.round(tempVal(v));
+  const wDisp = v => v==null ? '--' : Math.round(s.convert(v));
+  const tT = tDisp(m.temp_c), tD = tDisp(m.dewp_c);
   const rows=[
-    ['WIND', (m.wdir==null?'VRB':pad(m.wdir,3)+'°')+' @ '+(m.wspd_kt==null?'--':Math.round(m.wspd_kt))+(m.wgst_kt?('G'+Math.round(m.wgst_kt)):'')+' KT'],
-    ['VIS', (m.visib||'--')+' SM'],
+    ['WIND', (m.wdir==null?'VRB':pad(m.wdir,3)+'°')+' @ '+wDisp(m.wspd_kt)+(m.wgst_kt?('G'+Math.round(s.convert(m.wgst_kt))):'')+' '+s.unit],
+    ['VIS', convertVis(m.visib)+' '+visUnit()],
     ['SKY', (m.cover||'--')],
-    ['TEMP/DP', (tC==null?'--':tC)+' / '+(dC==null?'--':dC)+' °C'],
-    ['ALTIM', (m.altim_inhg==null?'--':m.altim_inhg.toFixed(2))+' inHg', 'amb'],
+    ['TEMP/DP', tT+' / '+tD+' '+tempUnit()],
+    ['ALTIM', presFmt(m.altim_inhg)+' '+presUnit(), 'amb'],
   ];
   document.getElementById('metar-kv').innerHTML=rows.map(r=>
     `<span class="k">${r[0]}</span><span class="v ${r[2]||''}">${r[1]}</span>`).join('');
   document.getElementById('metar-raw').textContent=m.raw||'--';
-  // hero temp + dewpoint (°C)
-  setSeg('temp', tC==null?'--':String(tC));
-  document.getElementById('dewp').textContent=dC==null?'--':dC;
+  // hero temp + dewpoint
+  setSeg('temp', tT);
+  document.getElementById('dewp').textContent=tD;
+  document.getElementById('temp-unit').textContent=tempUnit();
+  document.getElementById('dewp-unit').textContent=tempUnit();
   // wind bar + labels
   renderBar(m.wspd_kt, m.wgst_kt);
   document.getElementById('wind-dir').textContent=m.wdir==null?'VRB':pad(m.wdir,3);
-  document.getElementById('wind-spd').textContent=m.wspd_kt==null?'--':Math.round(m.wspd_kt);
-  document.getElementById('wind-gst').textContent=m.wgst_kt==null?'--':Math.round(m.wgst_kt);
+  document.getElementById('wind-spd').textContent=wDisp(m.wspd_kt);
+  document.getElementById('wind-gst').textContent=wDisp(m.wgst_kt);
+  document.getElementById('wind-unit').textContent=s.unit;
   // pressure gauge
   setGauge(m.altim_inhg);
+  document.getElementById('pres-unit').textContent=presUnit();
 }
 
 /* ---------- TAF panel ---------- */
@@ -716,13 +759,15 @@ function renderTaf(d){
   const periods=(t.periods||[]).filter(p=>p.to>now).slice(0,4);
   const list=document.getElementById('taf-list');
   if(!periods.length){list.innerHTML='<div class="taf-row"><span class="td">no active periods</span></div>';return;}
+  const s=windScale();
   list.innerHTML=periods.map(p=>{
     const tt=fmtLocalHM(p.from);
-    const wind=(p.wdir==null?'VRB':pad(p.wdir,3))+'/'+(p.wspd==null?'--':Math.round(p.wspd))+(p.wgst?('G'+Math.round(p.wgst)):'');
-    const vis=(p.visib||'--');
+    const wDisp = v => v==null ? '--' : Math.round(s.convert(v));
+    const wind=(p.wdir==null?'VRB':pad(p.wdir,3))+'/'+wDisp(p.wspd)+(p.wgst?('G'+Math.round(s.convert(p.wgst))):'');
+    const vis=convertVis(p.visib);
     const sky=(p.cover||'')+(p.base?('@'+Math.round(p.base/100)*1):'');
     const chg=p.change?`<span class="chg">${p.change}</span> `:'';
-    return `<div class="taf-row"><span class="tt">${tt}</span><span class="td">${chg}${wind}KT · ${vis}SM · ${sky}</span></div>`;
+    return `<div class="taf-row"><span class="tt">${tt}</span><span class="td">${chg}${wind}${s.unit} · ${vis}${visUnit()} · ${sky}</span></div>`;
   }).join('');
 }
 
@@ -735,6 +780,7 @@ function renderTides(d){
   const upcoming=all.filter(e=>e.ts>now);
   const next4=upcoming.slice(0,4);
   const list=document.getElementById('tide-list');
+  const hu=heightUnit();
   list.innerHTML=next4.map((e,i)=>{
     const isH=e.kind==='H';
     const time=fmtHMfromString(e.time);
@@ -742,7 +788,7 @@ function renderTides(d){
        <span class="arr ${isH?'h':'l'}">${isH?'▲':'▼'}</span>
        <span class="tcap">${isH?'HIGH':'LOW'}</span>
        <span class="ttime"><span class="seg-row ${isH?'':'amb-seg'}" style="--dh:22px">${segHTML(time)}</span></span>
-       <span class="tht"><span class="seg-row cyan-seg" style="--dh:22px">${segHTML(e.height_ft.toFixed(1))}</span><span class="u">FT</span></span>
+       <span class="tht"><span class="seg-row cyan-seg" style="--dh:22px">${segHTML(heightStr(e.height_ft))}</span><span class="u">${hu}</span></span>
      </div>`;
   }).join('');
   renderTideCurve(all);
@@ -898,6 +944,24 @@ document.getElementById('cfg-save').addEventListener('click',()=>{
   location.reload();
 });
 
+/* ---------- units toggle ---------- */
+function syncUnitsBtn(){
+  const b=document.getElementById('units-toggle');
+  if(b) b.textContent = isMetric() ? 'METRIC' : 'IMPERIAL';
+}
+function toggleUnits(){
+  units = isMetric() ? 'imperial' : 'metric';
+  writeCookie('units', units);
+  syncUnitsBtn();
+  // rebuild visuals whose internal geometry depends on unit choice
+  buildScale();
+  buildGaugeArc();
+  if(lastData){
+    renderMetar(lastData);renderTaf(lastData);renderTides(lastData);renderModes(lastData);
+  }
+}
+document.getElementById('units-toggle').addEventListener('click',toggleUnits);
+
 /* ---------- boot ---------- */
 // LOCAL label uses the browser's tz (Intl gives a name; fall back to UTC±h).
 (()=>{
@@ -910,6 +974,12 @@ document.getElementById('cfg-save').addEventListener('click',()=>{
   }catch(_){}
   const lz=document.getElementById('localz'); if(lz) lz.textContent='LOCAL · '+zname;
 })();
+syncUnitsBtn();
+// initial static unit labels (data-driven spans get refreshed by renderers)
+document.getElementById('temp-unit').textContent=tempUnit();
+document.getElementById('dewp-unit').textContent=tempUnit();
+document.getElementById('wind-unit').textContent=windScale().unit;
+document.getElementById('pres-unit').textContent=presUnit();
 buildScale();buildGaugeArc();tickClock();
 setSeg('temp','--');setSeg('sunrise','--:--');setSeg('sunset','--:--');
 setSeg('daylen','--:--');setSeg('noon','--:--');
